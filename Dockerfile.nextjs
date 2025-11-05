@@ -1,0 +1,18 @@
+FROM node:20-alpine
+
+WORKDIR /app
+
+# Copy package files
+COPY package.json ./
+
+# Install dependencies - allow lockfile update if needed
+RUN npm install -g pnpm && pnpm install
+
+# Copy the rest of the application
+COPY . .
+
+# Expose port
+EXPOSE 3000
+
+# Run the Next.js development server
+CMD ["pnpm", "dev"]
